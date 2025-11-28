@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     };
 
-    // Filter talks based on search input (category)
+    // Filter talks based on search input (category or speaker)
     searchInput.addEventListener('input', () => {
         const searchTerm = searchInput.value.toLowerCase().trim();
         const filteredTalks = allTalks.filter(talk => {
@@ -53,7 +53,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 return true; // Always show lunch break
             }
             const categories = talk.category.join(' ').toLowerCase();
-            return categories.includes(searchTerm);
+            const speakers = talk.speakers.join(' ').toLowerCase();
+            return categories.includes(searchTerm) || speakers.includes(searchTerm);
         });
         displayTalks(filteredTalks);
     });
